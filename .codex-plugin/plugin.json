@@ -1,0 +1,13 @@
+{
+  "name": "codex-dap",
+  "version": "0.8.1",
+  "description": "A standalone TypeScript DAP CLI, Codex skill, and lifecycle hook.",
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "capabilities": [
+      "Instructions",
+      "Lifecycle hooks"
+    ]
+  }
+}

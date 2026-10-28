@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex DAP"
+  short_description: "Debug programs through local DAP adapters"
+  default_prompt: "Use codex-dap to launch programs or selected tests, run to source positions, inspect paused snapshots and step through code."

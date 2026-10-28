@@ -1,0 +1,19 @@
+{
+  "description": "Expose configured debugger adapters and DAP session states to Codex.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/dist/session-start.js\"",
+            "commandWindows": "node \"${PLUGIN_ROOT}/dist/session-start.js\"",
+            "timeout": 10,
+            "statusMessage": "Checking debugger adapters"
+          }
+        ]
+      }
+    ]
+  }
+}

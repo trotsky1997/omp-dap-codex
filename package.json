@@ -1,0 +1,37 @@
+{
+  "name": "codex-dap",
+  "version": "0.8.1",
+  "description": "Standalone TypeScript DAP CLI, skill and hooks extracted from oh-my-pi",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "codex-dap": "dist/cli.js",
+    "codex-dap-frida": "dist/frida-adapter.js"
+  },
+  "files": [
+    "dist",
+    "src",
+    "skills",
+    "hooks",
+    ".codex-plugin",
+    ".agents",
+    "LICENSE",
+    "LICENSES",
+    "NOTICE.md",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test:types": "tsc -p tsconfig.test.json",
+    "test": "npm run build && npm run test:types && node --experimental-strip-types --test --test-reporter=spec --test-timeout=15000 tests/core.test.ts tests/config.test.ts tests/cli.test.ts tests/runtime.test.ts tests/client.test.ts tests/broker.test.ts tests/ipc.test.ts tests/frida.test.ts tests/frida-agent.test.ts tests/frida-cli.test.ts tests/frida-tools.test.ts tests/test-target.test.ts tests/watch.test.ts tests/terminal.test.ts tests/children.test.ts tests/macos-lldb.test.ts tests/workflows.test.ts tests/flow.test.ts tests/remote.test.ts",
+    "test:coverage": "npm run build && npm run test:types && node --experimental-strip-types --test --test-concurrency=1 --test-reporter=spec --experimental-test-coverage --test-coverage-include=dist/**/*.js --test-timeout=15000 tests/core.test.ts tests/config.test.ts tests/cli.test.ts tests/runtime.test.ts tests/client.test.ts tests/broker.test.ts tests/ipc.test.ts tests/frida.test.ts tests/frida-agent.test.ts tests/frida-cli.test.ts tests/frida-tools.test.ts tests/test-target.test.ts tests/watch.test.ts tests/terminal.test.ts tests/children.test.ts tests/macos-lldb.test.ts tests/workflows.test.ts tests/flow.test.ts tests/remote.test.ts",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.1",
+    "typescript": "5.9.3"
+  }
+}

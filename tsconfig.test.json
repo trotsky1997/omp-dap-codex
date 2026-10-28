@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowJs": true,
+    "allowImportingTsExtensions": true,
+    "rootDir": ".",
+    "erasableSyntaxOnly": true
+  },
+  "include": ["tests/**/*.ts"]
+}

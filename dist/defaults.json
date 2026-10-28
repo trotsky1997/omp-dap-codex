@@ -1,0 +1,63 @@
+{
+    "gdb": {
+        "command": "gdb",
+        "args": ["-i", "dap"],
+        "transport": "stdio",
+        "languages": ["c", "cpp", "rust"],
+        "fileTypes": [".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx", ".rs"],
+        "rootMarkers": ["Makefile", "CMakeLists.txt", "Cargo.toml", "compile_commands.json"],
+        "launchDefaults": { "request": "launch", "stopOnEntry": true, "stopAtBeginningOfMainSubprogram": true },
+        "attachDefaults": { "request": "attach" }
+    },
+    "lldb-dap": {
+        "command": "lldb-dap",
+        "args": [],
+        "transport": "stdio",
+        "languages": ["c", "cpp", "objc", "swift", "rust", "zig"],
+        "fileTypes": [".c", ".cc", ".cpp", ".cxx", ".m", ".mm", ".swift", ".rs", ".zig"],
+        "rootMarkers": ["Package.swift", "Cargo.toml", "Makefile", "CMakeLists.txt", "build.zig"],
+        "launchDefaults": { "request": "launch", "stopOnEntry": true },
+        "attachDefaults": { "request": "attach" }
+    },
+    "debugpy": {
+        "command": "python3",
+        "args": ["-m", "debugpy.adapter"],
+        "transport": "stdio",
+        "languages": ["python"],
+        "fileTypes": [".py"],
+        "rootMarkers": ["pyproject.toml", "setup.py", "requirements.txt", "Pipfile"],
+        "launchDefaults": { "request": "launch", "justMyCode": false, "stopOnEntry": true },
+        "attachDefaults": { "request": "attach", "justMyCode": false }
+    },
+    "js-debug": {
+        "command": "node",
+        "args": ["dapDebugServer.js", "${port}", "127.0.0.1"],
+        "transport": "tcp-listen",
+        "languages": ["javascript", "typescript"],
+        "fileTypes": [".js", ".mjs", ".cjs", ".ts", ".mts", ".cts", ".jsx", ".tsx"],
+        "rootMarkers": ["package.json", "tsconfig.json"],
+        "launchDefaults": { "request": "launch", "type": "pwa-node", "console": "internalConsole", "outputCapture": "std", "sourceMaps": true, "stopOnEntry": true, "autoAttachChildProcesses": false },
+        "attachDefaults": { "request": "attach", "type": "pwa-node", "console": "internalConsole", "sourceMaps": true, "autoAttachChildProcesses": false }
+    },
+    "dlv": {
+        "command": "dlv",
+        "args": ["dap", "--listen=127.0.0.1:${port}"],
+        "transport": "tcp-listen",
+        "languages": ["go"],
+        "fileTypes": [".go"],
+        "rootMarkers": ["go.mod", "go.sum", "go.work"],
+        "acceptsDirectoryProgram": true,
+        "launchDefaults": { "request": "launch", "mode": "debug", "stopOnEntry": true },
+        "attachDefaults": { "request": "attach", "mode": "local" }
+    },
+    "frida": {
+        "command": "codex-dap-frida",
+        "args": [],
+        "transport": "stdio",
+        "languages": ["frida"],
+        "fileTypes": [],
+        "rootMarkers": [],
+        "launchDefaults": { "request": "launch" },
+        "attachDefaults": { "request": "attach" }
+    }
+}
